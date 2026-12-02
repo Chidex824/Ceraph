@@ -89,7 +89,7 @@ export const routes = [
 ];
 
 const router = createBrowserRouter(routes, {
-  basename: '/bankdash',
+  basename: import.meta.env.BASE_URL.replace(/\/$/, '') || '/',
 });
 
 export default router;

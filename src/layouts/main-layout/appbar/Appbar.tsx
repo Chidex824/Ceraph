@@ -1,6 +1,5 @@
 import { AppBar, Box, IconButton, Link, Stack, Toolbar, Typography } from '@mui/material';
 import IconifyIcon from 'components/base/IconifyIcon';
-import Image from 'components/base/Image';
 import NotificationDropdown from 'layouts/main-layout/appbar/NotificationDropdown';
 import ProfileDropdown from 'layouts/main-layout/appbar/ProfileDropdown';
 import SearchInput from 'layouts/main-layout/appbar/SearchInput';
@@ -10,6 +9,7 @@ import { useLocation } from 'react-router-dom';
 interface NavbarProps {
   onDrawerToggle: () => void;
 }
+
 const MainNavbar = ({ onDrawerToggle }: NavbarProps) => {
   const [open, setOpen] = useState<null | HTMLElement>(null);
 
@@ -51,8 +51,10 @@ const MainNavbar = ({ onDrawerToggle }: NavbarProps) => {
             {routeName}
           </Typography>
           <Stack direction="row" gap={1} sx={{ display: { xs: 'flex', md: 'none' } }}>
-            <Link href="/" sx={{ display: 'flex', p: 0.5 }}>
-              <Image src="/bankdash/bankdash.svg" alt="Logo" sx={{ width: 25 }} />
+            <Link href={import.meta.env.BASE_URL} sx={{ display: 'flex', p: 0.5 }}>
+              <Typography color="primary.darker" fontWeight={700}>
+                Ceraph
+              </Typography>
             </Link>
             <IconButton onClick={onDrawerToggle} sx={{ display: { md: 'none' } }}>
               <IconifyIcon icon="mingcute:menu-line" color="primary.darker" width={25} />
